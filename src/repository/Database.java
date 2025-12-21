@@ -2,16 +2,14 @@ package repository;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.SQLException;
 
-public class database {
+public class Database {
 
     private final String server = "localhost";
     private final String username = "postgres";
-    private final String password = "";
+    private final String password ="passer";
     private final String db = "gestion_assurance";
-    private final String url = ""
-            +"jdbc:postgresql://" + this.server + "/" + this.db;
+    private final String url = "jdbc:postgresql://" + server + ":5432/" + db;
 
     private Connection conn = null;
 
@@ -19,7 +17,7 @@ public class database {
         try {
             Class.forName("org.postgresql.Driver");
             if (conn == null) {//Singleton c'est a dire que cette classe doit avoir une seul instance
-               conn = DriverManager.getConnection(this.url, this.username, this.password);
+               conn = DriverManager.getConnection(url,username,password);
                 System.out.println("Connecté");
             }
         }  catch (Exception ex) {

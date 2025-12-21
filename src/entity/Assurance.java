@@ -1,6 +1,7 @@
 package entity;
 
-public abstract class Assurance {
+public  class Assurance {
+    protected int id;
     protected String numeroContrat;
     protected String nomClient;
     protected double montantCotisation;
@@ -15,10 +16,20 @@ public abstract class Assurance {
 
     }
 
+    public Assurance(int id, String numeroContrat, String nomClient, double montantCotisation) {
+        this.id = id;
+        this.numeroContrat = numeroContrat;
+        this.nomClient = nomClient;
+        this.montantCotisation = montantCotisation;
+    }
 
     //methodes abstrait
-    public abstract double  calculerPrime();
-    public abstract String getTypeAssurance();
+    public  double  calculerPrime(){
+        return  0;
+    };
+    public  String getTypeAssurance(){
+        return "Assurance";
+    };
 
     //methodes concretes
     public double calculCoutTolal(int nbAnnee){
@@ -39,6 +50,10 @@ public abstract class Assurance {
 
     public static int getCompteurContrats() {
         return compteurContrats;
+    }
+
+    public int getId() {
+        return id;
     }
 
     //methode de static
